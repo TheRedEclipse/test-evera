@@ -11,6 +11,7 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Event\ExceptionEvent;
 use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
+use Symfony\Component\HttpKernel\Exception\UnsupportedMediaTypeHttpException;
 use Symfony\Component\HttpKernel\KernelEvents;
 use Symfony\Component\Validator\Exception\ValidationFailedException;
 
@@ -46,6 +47,10 @@ final class ApiExceptionListener
 
     private function describeHttpException(HttpExceptionInterface $exception): string
     {
+        if ($exception instanceof UnsupportedMediaTypeHttpException) {
+            return 'Content-Type must be application/json.';
+        }
+
         $previous = $exception->getPrevious();
 
         if (!$previous instanceof ValidationFailedException) {

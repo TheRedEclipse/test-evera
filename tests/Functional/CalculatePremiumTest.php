@@ -82,6 +82,14 @@ final class CalculatePremiumTest extends WebTestCase
         self::assertNotEmpty($this->responseData()['error']);
     }
 
+    public function testRejectsNonJsonContentType(): void
+    {
+        $this->client->request('POST', '/api/v1/insurance/calculate', parameters: ['insuranceSum' => '30000']);
+
+        self::assertResponseStatusCodeSame(415);
+        self::assertSame('Content-Type must be application/json.', $this->responseData()['error']);
+    }
+
     public function testReturnsServerErrorWhenExchangeRateIsUnavailable(): void
     {
         $exchangeRates = static::getContainer()->get(FakeExchangeRateProvider::class);

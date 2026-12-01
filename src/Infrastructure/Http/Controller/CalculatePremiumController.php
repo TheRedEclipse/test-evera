@@ -18,7 +18,7 @@ final readonly class CalculatePremiumController
     }
 
     #[Route('/api/v1/insurance/calculate', name: 'api_insurance_calculate', methods: ['POST'])]
-    public function __invoke(#[MapRequestPayload] CalculatePremiumRequestData $request): JsonResponse
+    public function __invoke(#[MapRequestPayload(acceptFormat: 'json')] CalculatePremiumRequestData $request): JsonResponse
     {
         // Keep 144.0 as a float instead of 144
         return (new JsonResponse())
