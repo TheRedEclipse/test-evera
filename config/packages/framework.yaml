@@ -8,6 +8,11 @@ framework:
     #esi: true
     #fragments: true
 
+    # Bad input is not an application failure, keep it out of the error logs
+    exceptions:
+        App\Domain\Exception\InvalidInputException:
+            log_level: info
+
 when@test:
     framework:
         test: true
