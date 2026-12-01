@@ -12,9 +12,19 @@ framework:
     exceptions:
         App\Domain\Exception\InvalidInputException:
             log_level: info
+        Symfony\Component\HttpKernel\Exception\BadRequestHttpException:
+            log_level: info
+        Symfony\Component\HttpKernel\Exception\UnprocessableEntityHttpException:
+            log_level: info
+        Symfony\Component\HttpKernel\Exception\UnsupportedMediaTypeHttpException:
+            log_level: info
 
 when@test:
     framework:
         test: true
         session:
             storage_factory_id: session.storage.factory.mock_file
+        exceptions:
+            # Expected in functional tests, no need to print it
+            App\Domain\Exception\ExchangeRateUnavailableException:
+                log_level: debug

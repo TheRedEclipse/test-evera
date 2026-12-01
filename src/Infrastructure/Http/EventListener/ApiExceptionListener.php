@@ -36,7 +36,12 @@ final class ApiExceptionListener
             default => [Response::HTTP_INTERNAL_SERVER_ERROR, 'Internal server error.'],
         };
 
-        $event->setResponse(new JsonResponse(['error' => $message], $status));
+        // Default JsonResponse options escape quotes as \u0022, which makes messages hard to read
+        $response = (new JsonResponse(status: $status))
+            ->setEncodingOptions(\JSON_UNESCAPED_UNICODE | \JSON_UNESCAPED_SLASHES)
+            ->setData(['error' => $message]);
+
+        $event->setResponse($response);
     }
 
     private function describeHttpException(HttpExceptionInterface $exception): string
